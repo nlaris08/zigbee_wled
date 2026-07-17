@@ -1167,9 +1167,14 @@ static void zigbeeTask(void *pvParameters) {
   zb_nwk_cfg.nwk_cfg.zed_cfg.keep_alive = 3000;
   esp_zb_init(&zb_nwk_cfg);
 
-  // Set Signify's Zigbee Alliance manufacturer code so the Hue bridge marks
-  // us as a certified device and assigns Gamut C / effects capability.
-  esp_zb_set_node_descriptor_manufacturer_code(0x100B);
+  // Manufacturer code: use Espressif's (0x131B) rather than spoofing Signify's
+  // 0x100B.  The Hue Bridge Pro (BSB003) enforces stricter device validation
+  // than the BSB002 this project was developed against, and claiming to be a
+  // Signify device on a bridge that can verify genuine Philips hardware gets
+  // the join rejected.  Honest third-party Zigbee 3.0 color lights still pair.
+  // Trade-off vs BSB002 behaviour: the bridge may classify us as generic
+  // gamut instead of Gamut C, and native Hue effects may not be offered.
+  esp_zb_set_node_descriptor_manufacturer_code(0x131B);
 
   // Critical: distributed security for Hue bridge
   esp_zb_enable_joining_to_distributed(true);
