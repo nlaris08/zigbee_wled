@@ -1112,12 +1112,14 @@ static void createLightEndpoint(esp_zb_ep_list_t *ep_list, uint8_t endpoint, con
     cluster_list, ESP_ZB_ZCL_CLUSTER_ID_BASIC, ESP_ZB_ZCL_CLUSTER_SERVER_ROLE);
   if (basic_cluster) {
     // ZCL string format: first byte = length
-    // Spoof Signify manufacturer + LCT015 model so the Hue bridge recognises us
+    // Spoof Signify manufacturer + LCX004 (gradient lightstrip) model — gradient-UI
+    // experiment: the bridge keys capabilities off its internal model database, so
+    // claiming a gradient product may unlock the gradient interface in the app.
     // as a Gamut C device and enables dynamic effects (candle, fire, etc.).
     // The bridge uses an internal model-ID database rather than reading ZCL
     // Primary XY attributes, so this is the only reliable way to get Gamut C.
     char manuf[] = "\x18" "Signify Netherlands B.V.";
-    char model[] = "\x06" "LCT015";
+    char model[] = "\x06" "LCX004";
 
     char sw[] = "\x05" "0.1.0";
     uint8_t app_ver = 1, stack_ver = 1, hw_ver = 1;
